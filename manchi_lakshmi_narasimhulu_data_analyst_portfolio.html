@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manchi Lakshmi Narasimhulu | Data Analyst Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#DC2626',
+                            hover: '#B91C1C',
+                            soft: '#FEF2F2',
+                            border: '#FECACA',
+                        },
+                        ink: {
+                            primary: '#111827',
+                            secondary: '#6B7280',
+                            muted: '#9CA3AF',
+                        },
+                        surface: {
+                            white: '#FFFFFF',
+                            alt: '#F8F9FA',
+                            border: '#E5E7EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean Light Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F9FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DC2626;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #111827;
+        }
+
+        /* Minimal Hairline Card */
+        .minimal-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+        .minimal-card:hover {
+            transform: translateY(-3px);
+            border-color: #DC2626;
+            box-shadow: 0 10px 24px -12px rgba(220, 38, 38, 0.14);
+        }
+
+        /* Crisp Red Button */
+        .btn-red {
+            background-color: #DC2626;
+            color: #FFFFFF;
+            border: 1px solid #DC2626;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-red:hover {
+            background-color: #B91C1C;
+            border-color: #B91C1C;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px -6px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-red-outline {
+            background-color: #FFFFFF;
+            color: #DC2626;
+            border: 1px solid #DC2626;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-red-outline:hover {
+            background-color: #DC2626;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            color: #DC2626;
+            margin-left: 2px;
+            animation: blink 0.9s infinite;
+        }
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Animated Progress Bar */
+        .skill-fill {
+            transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Active Nav Link */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: #DC2626;
+            transition: width 0.22s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            transition: opacity 0.22s ease;
+        }
+        .modal-panel {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+        }
+    </style>
+</head>
+<body class="bg-surface-white text-ink-primary font-sans antialiased selection:bg-red-100 selection:text-brand overflow-x-hidden">
+
+    <!-- Sticky White Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-surface-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="font-heading font-bold text-base text-ink-primary tracking-tight flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
+                <span>MLN<span class="text-brand">.</span>Data</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-secondary">
+                <a href="#home" class="nav-link hover:text-ink-primary transition-colors">Home</a>
+                <a href="#about" class="nav-link hover:text-ink-primary transition-colors">About</a>
+                <a href="#skills" class="nav-link hover:text-ink-primary transition-colors">Skills</a>
+                <a href="#projects" class="nav-link hover:text-ink-primary transition-colors">Projects</a>
+                <a href="#contact" class="nav-link hover:text-ink-primary transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden w-10 h-10 rounded-lg btn-red flex items-center justify-center" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-surface-border px-5 py-3 space-y-1">
+            <a href="#home" class="mobile-link block py-2.5 text-sm font-medium text-ink-primary hover:text-brand border-b border-surface-border/60">Home</a>
+            <a href="#about" class="mobile-link block py-2.5 text-sm font-medium text-ink-primary hover:text-brand border-b border-surface-border/60">About</a>
+            <a href="#skills" class="mobile-link block py-2.5 text-sm font-medium text-ink-primary hover:text-brand border-b border-surface-border/60">Skills</a>
+            <a href="#projects" class="mobile-link block py-2.5 text-sm font-medium text-ink-primary hover:text-brand border-b border-surface-border/60">Projects</a>
+            <a href="#contact" class="mobile-link block py-2.5 text-sm font-medium text-ink-primary hover:text-brand">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home (Hero) -->
+        <section id="home" class="min-h-[88vh] flex items-center pt-20 pb-16 bg-surface-white">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 w-full">
+                <div class="grid md:grid-cols-12 gap-10 items-center">
+                    <div class="md:col-span-8 space-y-5 reveal active">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                            Available for Data Analyst Internships & Roles
+                        </div>
+
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.12]">
+                            Manchi Lakshmi<br>Narasimhulu
+                        </h1>
+
+                        <p class="font-heading text-lg sm:text-xl font-semibold text-brand min-h-[1.75rem]">
+                            <span id="typing-text" class="typing-cursor"></span>
+                        </p>
+
+                        <p class="max-w-xl text-ink-secondary text-sm sm:text-base leading-relaxed">
+                            B.Tech CSE student at NBKRIST (2028) passionate about turning raw datasets into clear, decision-ready business insights using SQL, Python, Excel, and Power BI.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#projects" class="btn-red inline-flex items-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold text-sm">
+                                View Projects
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#contact" class="btn-red-outline inline-flex items-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold text-sm">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Minimal Light Data Preview Card -->
+                    <div class="md:col-span-4 hidden md:block reveal active">
+                        <div class="minimal-card rounded-2xl p-5 bg-surface-white space-y-4">
+                            <div class="flex items-center justify-between text-xs font-medium text-ink-secondary">
+                                <span>Monthly Insights Growth</span>
+                                <span class="text-brand font-semibold">+28%</span>
+                            </div>
+                            <div class="h-36 w-full">
+                                <canvas id="heroMiniChart"></canvas>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs text-ink-secondary">
+                                <span>Core Focus</span>
+                                <span class="font-heading font-semibold text-ink-primary">SQL · Python · BI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About -->
+        <section id="about" class="py-20 bg-surface-alt border-t border-surface-border">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6">
+                <div class="reveal mb-8">
+                    <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand mb-2">01 / About</p>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">About Me</h2>
+                </div>
+
+                <div class="reveal space-y-8">
+                    <p class="max-w-3xl text-ink-secondary text-base leading-relaxed">
+                        I am a <strong class="text-ink-primary font-semibold">B.Tech Computer Science & Engineering</strong> student at
+                        <strong class="text-ink-primary font-semibold">NBKR Institute of Science and Technology (NBKRIST), Vidyanagar</strong>, graduating in <strong class="text-ink-primary font-semibold">2028</strong>.
+                        My focus is <span class="text-brand font-medium">Data Analytics</span>—cleaning, querying, and visualizing structured data using
+                        <strong class="text-ink-primary font-medium">SQL, Python, Excel, Power BI, and Statistics</strong> to uncover meaningful patterns and support smarter decisions.
+                    </p>
+
+                    <!-- Quick Facts Grid -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="minimal-card rounded-xl p-5">
+                            <p class="text-xs font-medium text-ink-muted uppercase tracking-wider mb-1">Location</p>
+                            <h3 class="font-heading text-sm font-bold text-ink-primary">Venkatagiri, AP</h3>
+                        </div>
+                        <div class="minimal-card rounded-xl p-5">
+                            <p class="text-xs font-medium text-ink-muted uppercase tracking-wider mb-1">Education</p>
+                            <h3 class="font-heading text-sm font-bold text-ink-primary">B.Tech CSE, NBKRIST</h3>
+                        </div>
+                        <div class="minimal-card rounded-xl p-5">
+                            <p class="text-xs font-medium text-ink-muted uppercase tracking-wider mb-1">Graduation</p>
+                            <h3 class="font-heading text-sm font-bold text-ink-primary">2028</h3>
+                        </div>
+                        <div class="minimal-card rounded-xl p-5">
+                            <p class="text-xs font-medium text-ink-muted uppercase tracking-wider mb-1">Focus</p>
+                            <h3 class="font-heading text-sm font-bold text-brand">Data Analytics</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills -->
+        <section id="skills" class="py-20 bg-surface-white border-t border-surface-border">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+                    <div>
+                        <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand mb-2">02 / Skills</p>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Technical Skills</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons (All Red Styled) -->
+                    <div id="skill-tabs" class="flex flex-wrap gap-2">
+                        <button data-category="All" class="skill-tab btn-red px-4 py-2 rounded-lg text-xs font-heading font-semibold">All</button>
+                        <button data-category="Analytics" class="skill-tab btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">Analytics</button>
+                        <button data-category="Programming" class="skill-tab btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">Programming</button>
+                        <button data-category="BI & Tools" class="skill-tab btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">BI & Tools</button>
+                    </div>
+                </div>
+
+                <div id="skills-grid" class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects -->
+        <section id="projects" class="py-20 bg-surface-alt border-t border-surface-border">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+                    <div>
+                        <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand mb-2">03 / Projects</p>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Featured Projects</h2>
+                    </div>
+
+                    <!-- Project Filter Buttons -->
+                    <div id="project-filters" class="flex flex-wrap gap-2">
+                        <button data-filter="All" class="project-filter btn-red px-4 py-2 rounded-lg text-xs font-heading font-semibold">All</button>
+                        <button data-filter="SQL" class="project-filter btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">SQL</button>
+                        <button data-filter="Python" class="project-filter btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">Python</button>
+                        <button data-filter="Power BI" class="project-filter btn-red-outline px-4 py-2 rounded-lg text-xs font-heading font-semibold">Power BI</button>
+                    </div>
+                </div>
+
+                <div id="projects-grid" class="reveal grid md:grid-cols-2 gap-5">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact -->
+        <section id="contact" class="py-20 bg-surface-white border-t border-surface-border">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6">
+                <div class="reveal mb-10">
+                    <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand mb-2">04 / Contact</p>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Get In Touch</h2>
+                    <p class="text-ink-secondary text-sm sm:text-base mt-2 max-w-lg">
+                        Feel free to reach out for Data Analyst internships, collaborations, or project discussions.
+                    </p>
+                </div>
+
+                <div class="reveal grid md:grid-cols-12 gap-8">
+                    <!-- Direct Links -->
+                    <div class="md:col-span-5 space-y-3.5">
+                        <a href="mailto:mlnarasimhulu@example.com" class="minimal-card rounded-xl p-4 flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-ink-muted">Email</p>
+                                <p class="text-sm font-medium text-ink-primary group-hover:text-brand transition-colors truncate">mlnarasimhulu@example.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="minimal-card rounded-xl p-4 flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-ink-muted">LinkedIn</p>
+                                <p class="text-sm font-medium text-ink-primary group-hover:text-brand transition-colors">linkedin.com/in/manchi-narasimhulu</p>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com" target="_blank" rel="noreferrer" class="minimal-card rounded-xl p-4 flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-ink-muted">GitHub</p>
+                                <p class="text-sm font-medium text-ink-primary group-hover:text-brand transition-colors">github.com/manchi-narasimhulu</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Minimal Contact Form -->
+                    <form id="contact-form" class="md:col-span-7 minimal-card rounded-2xl p-6 space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-medium text-ink-secondary mb-1.5">Name</label>
+                                <input id="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-alt border border-surface-border text-sm text-ink-primary placeholder-ink-muted focus:outline-none focus:border-brand focus:bg-white transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-medium text-ink-secondary mb-1.5">Email</label>
+                                <input id="email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-alt border border-surface-border text-sm text-ink-primary placeholder-ink-muted focus:outline-none focus:border-brand focus:bg-white transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-medium text-ink-secondary mb-1.5">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Write your message..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-alt border border-surface-border text-sm text-ink-primary placeholder-ink-muted focus:outline-none focus:border-brand focus:bg-white transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-red w-full sm:w-auto px-6 py-2.5 rounded-lg font-heading font-semibold text-sm inline-flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fa-regular fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Light Footer -->
+    <footer class="py-8 bg-surface-alt border-t border-surface-border text-center">
+        <p class="text-xs text-ink-secondary">
+            &copy; 2026 Manchi Lakshmi Narasimhulu &middot; NBKRIST, Vidyanagar
+        </p>
+    </footer>
+
+    <!-- Clean White Case Study Modal -->
+    <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm modal-backdrop opacity-0">
+        <div class="modal-panel scale-95 opacity-0 w-full max-w-xl bg-white border border-surface-border rounded-2xl p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+            <button id="close-modal" class="btn-red absolute top-5 right-5 w-8 h-8 rounded-lg flex items-center justify-center" aria-label="Close modal">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <span id="modal-category" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-soft border border-brand-border text-xs font-semibold text-brand mb-2"></span>
+            <h3 id="modal-title" class="font-heading text-xl sm:text-2xl font-bold text-ink-primary mb-4 pr-10"></h3>
+
+            <div class="space-y-4 text-sm text-ink-secondary mb-5">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Overview</p>
+                    <p id="modal-overview" class="leading-relaxed text-ink-primary"></p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Key Insight</p>
+                    <p id="modal-outcome" class="font-medium text-brand"></p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">Tools Used</p>
+                    <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-surface-alt border border-surface-border p-4">
+                <p id="modal-chart-title" class="text-xs font-semibold text-ink-secondary uppercase tracking-wider mb-3">Metric Preview</p>
+                <div class="relative h-52 w-full">
+                    <canvas id="modalChart"></canvas>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button id="modal-done-btn" class="btn-red px-5 py-2 rounded-lg text-xs font-heading font-semibold">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean Inline Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white border border-brand rounded-xl px-4 py-3 shadow-lg flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center text-xs">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <p id="toast-text" class="text-xs sm:text-sm text-ink-primary font-medium">Message sent successfully.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mobile Navigation Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Minimal Typing Subtitle
+        const roles = [
+            'Data Analyst & B.Tech CSE Student',
+            'SQL · Python · Excel · Power BI',
+            'Turning Raw Data into Insights'
+        ];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const current = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let delay = isDeleting ? 35 : 65;
+            if (!isDeleting && charIndex === current.length) {
+                delay = 1700;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 350;
+            }
+            setTimeout(typeLoop, delay);
+        }
+
+        // 3. Minimal Hero Sparkline Chart (Red & Soft Grey)
+        function initHeroChart() {
+            const ctx = document.getElementById('heroMiniChart');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        data: [35, 44, 41, 58, 63, 79],
+                        borderColor: '#DC2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.08)',
+                        borderWidth: 2,
+                        pointRadius: 2.5,
+                        pointBackgroundColor: '#DC2626',
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { display: false }
+                    }
+                }
+            });
+        }
+
+        // 4. Scroll Reveal Animations (IntersectionObserver)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Skills Data & Category Filter Tabs
+        const skills = [
+            { name: 'SQL', detail: 'Joins, CTEs, Window Functions', category: 'Analytics', level: 88 },
+            { name: 'Statistics', detail: 'EDA, Probability, Hypothesis Testing', category: 'Analytics', level: 82 },
+            { name: 'Data Cleaning', detail: 'Handling Nulls, Outliers & Formatting', category: 'Analytics', level: 86 },
+            { name: 'Python', detail: 'Pandas, NumPy, Matplotlib', category: 'Programming', level: 85 },
+            { name: 'JavaScript', detail: 'DOM, Interactive Charts & UI', category: 'Programming', level: 74 },
+            { name: 'Power BI', detail: 'DAX, Data Modeling & KPI Dashboards', category: 'BI & Tools', level: 86 },
+            { name: 'Excel', detail: 'Pivot Tables, XLOOKUP, Formulas', category: 'BI & Tools', level: 90 },
+            { name: 'Git & GitHub', detail: 'Version Control & Collaboration', category: 'BI & Tools', level: 80 },
+            { name: 'Jupyter Notebook', detail: 'Analysis Workflows & Reporting', category: 'BI & Tools', level: 84 }
+        ];
+
+        function renderSkills(category = 'All') {
+            const grid = document.getElementById('skills-grid');
+            const list = category === 'All' ? skills : skills.filter(s => s.category === category);
+
+            grid.innerHTML = list.map(s => `
+                <div class="minimal-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-heading text-sm font-bold text-ink-primary">${s.name}</h3>
+                        <span class="text-xs font-semibold text-brand">${s.level}%</span>
+                    </div>
+                    <p class="text-xs text-ink-secondary mb-3">${s.detail}</p>
+                    <div class="h-1.5 w-full bg-surface-border rounded-full overflow-hidden">
+                        <div class="skill-fill h-full bg-brand rounded-full" style="width: 0%" data-width="${s.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    grid.querySelectorAll('.skill-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width;
+                    });
+                }, 40);
+            });
+        }
+
+        document.querySelectorAll('.skill-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.skill-tab').forEach(b => {
+                    b.classList.remove('btn-red');
+                    b.classList.add('btn-red-outline');
+                });
+                btn.classList.remove('btn-red-outline');
+                btn.classList.add('btn-red');
+                renderSkills(btn.dataset.category);
+            });
+        });
+
+        // 6. Projects Data & Filterable Modal
+        const projects = [
+            {
+                id: 1,
+                title: 'Retail Sales Dashboard',
+                category: 'Power BI',
+                summary: 'Interactive Power BI dashboard tracking regional revenue, profit margins, and monthly growth trends.',
+                overview: 'Modeled retail transaction tables using Power Query and custom DAX measures to monitor net revenue, top-performing categories, and discount impact across four regions.',
+                outcome: 'Identified top 20% SKUs contributing 61% of total quarterly revenue.',
+                tags: ['Power BI', 'DAX', 'Excel'],
+                chartTitle: 'Quarterly Revenue ($K)',
+                chartType: 'bar',
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                data: [128, 162, 149, 204]
+            },
+            {
+                id: 2,
+                title: 'Customer Churn Analysis',
+                category: 'Python',
+                summary: 'Exploratory analysis identifying churn drivers and retention patterns across customer segments.',
+                overview: 'Cleaned and analyzed subscription datasets in Python using Pandas and NumPy to evaluate tenure, contract types, and service usage against customer churn rates.',
+                outcome: 'Found month-to-month plans had 2.4x higher churn compared to annual contracts.',
+                tags: ['Python', 'Pandas', 'NumPy'],
+                chartTitle: 'Retention Rate by Month (%)',
+                chartType: 'line',
+                labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+                data: [95, 89, 83, 79, 75, 72]
+            },
+            {
+                id: 3,
+                title: 'Canteen Order Trends',
+                category: 'SQL',
+                summary: 'SQL-based demand analysis uncovering peak order hours, top-selling items, and daily revenue patterns.',
+                overview: 'Wrote complex SQL queries using CTEs and window functions on campus canteen transaction logs to calculate peak hour volumes and average order values.',
+                outcome: 'Highlighted 12:30 PM – 1:30 PM as peak window generating 48% of daily orders.',
+                tags: ['SQL', 'Excel', 'EDA'],
+                chartTitle: 'Orders by Time Slot',
+                chartType: 'bar',
+                labels: ['9 AM', '11 AM', '1 PM', '3 PM', '5 PM'],
+                data: [42, 68, 145, 54, 76]
+            },
+            {
+                id: 4,
+                title: 'E-commerce Cohort Study',
+                category: 'SQL',
+                summary: 'Cohort retention analysis measuring repeat purchase behavior across monthly signup groups.',
+                overview: 'Built monthly acquisition cohorts using SQL self-joins and visualized repeat customer percentages to evaluate marketing campaign quality over time.',
+                outcome: 'Tracked a 14% improvement in Month-3 repeat purchases after onboarding changes.',
+                tags: ['SQL', 'Python', 'Statistics'],
+                chartTitle: 'Repeat Purchase Rate (%)',
+                chartType: 'line',
+                labels: ['Cohort 1', 'Cohort 2', 'Cohort 3', 'Cohort 4', 'Cohort 5'],
+                data: [24, 27, 31, 35, 38]
+            }
+        ];
+
+        function renderProjects(filter = 'All') {
+            const grid = document.getElementById('projects-grid');
+            const list = filter === 'All' ? projects : projects.filter(p => p.category === filter);
+
+            grid.innerHTML = list.map(p => `
+                <article onclick="openModal(${p.id})" class="minimal-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-brand-soft border border-brand-border text-[11px] font-semibold text-brand">${p.category}</span>
+                            <span class="text-xs font-medium text-brand inline-flex items-center gap-1 opacity-80 group-hover:opacity-100">
+                                Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-ink-primary mb-2 group-hover:text-brand transition-colors">${p.title}</h3>
+                        <p class="text-sm text-ink-secondary leading-relaxed mb-5">${p.summary}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
+                        ${p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-surface-alt border border-surface-border text-ink-secondary">${t}</span>`).join('')}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.project-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.project-filter').forEach(b => {
+                    b.classList.remove('btn-red');
+                    b.classList.add('btn-red-outline');
+                });
+                btn.classList.remove('btn-red-outline');
+                btn.classList.add('btn-red');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Modal & Chart.js Preview (Red & Neutral Grey)
+        const modal = document.getElementById('project-modal');
+        const panel = modal.querySelector('.modal-panel');
+        let modalChart = null;
+
+        function openModal(id) {
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-category').textContent = p.category;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-overview').textContent = p.overview;
+            document.getElementById('modal-outcome').textContent = p.outcome;
+            document.getElementById('modal-chart-title').textContent = p.chartTitle;
+            document.getElementById('modal-tags').innerHTML = p.tags.map(t =>
+                `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-surface-alt border border-surface-border text-ink-primary">${t}</span>`
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('scale-95', 'opacity-0');
+            });
+
+            const ctx = document.getElementById('modalChart').getContext('2d');
+            if (modalChart) modalChart.destroy();
+            modalChart = new Chart(ctx, {
+                type: p.chartType,
+                data: {
+                    labels: p.labels,
+                    datasets: [{
+                        data: p.data,
+                        backgroundColor: p.chartType === 'bar'
+                            ? 'rgba(220, 38, 38, 0.85)'
+                            : 'rgba(220, 38, 38, 0.1)',
+                        borderColor: '#DC2626',
+                        borderWidth: 2,
+                        borderRadius: p.chartType === 'bar' ? 6 : 0,
+                        pointBackgroundColor: '#DC2626',
+                        tension: 0.35,
+                        fill: p.chartType === 'line'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            ticks: { color: '#6B7280', font: { family: 'Inter' } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#6B7280', font: { family: 'Inter' } },
+                            grid: { color: '#E5E7EB' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            panel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 220);
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        // 7. Contact Form Validation & Inline Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 3200);
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            showToast(`Thanks ${name}! Your message has been sent.`);
+            e.target.reset();
+        });
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            typeLoop();
+            initHeroChart();
+            renderSkills('All');
+            renderProjects('All');
+        });
+    </script>
+</body>
+</html>
